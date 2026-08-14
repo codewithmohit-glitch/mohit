@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>80वां स्वतंत्रता दिवस | 15 अगस्त</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Noto+Sans+Devanagari:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0a1630;
+    --navy-deep:#050b1a;
+    --saffron:#FF9933;
+    --saffron-glow:#ffb35c;
+    --white:#f5f3ec;
+    --green:#0f8a3e;
+    --gold:#d4af37;
+    --chakra:#0d1a5c;
+    --max-w:1180px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--navy-deep);
+    color:var(--white);
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.devanagari{
+    font-family:'Yatra One','Noto Sans Devanagari',cursive;
+    font-weight:400;
+  }
+
+  ::selection{background:var(--saffron);color:var(--navy-deep);}
+
+  a{color:inherit;}
+
+  /* ---------- FIREWORKS CANVAS ---------- */
+  #fireworks{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:1;
+    pointer-events:none;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:100px 20px 60px;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(255,153,51,0.10), transparent 55%),
+      radial-gradient(ellipse at 20% 90%, rgba(15,138,62,0.12), transparent 50%),
+      linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 55%, #0e2340 100%);
+    overflow:hidden;
+  }
+
+  .stars{
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 120px 80px, #fff, transparent),
+      radial-gradient(1px 1px at 220px 40px, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 320px 120px, #fff, transparent),
+      radial-gradient(1px 1px at 400px 60px, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 480px 20px, #fff, transparent),
+      radial-gradient(1px 1px at 560px 100px, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 650px 50px, #fff, transparent);
+    background-repeat:repeat;
+    background-size:700px 200px;
+    opacity:0.5;
+    animation:twinkle 4s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{from{opacity:0.25;} to{opacity:0.6;}}
+
+  .eyebrow{
+    position:relative; z-index:2;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    font-size:0.72rem;
+    color:var(--saffron-glow);
+    font-weight:600;
+    margin-bottom:22px;
+  }
+
+  /* Flagpole + waving flag (SVG turbulence) */
+  .flag-rig{
+    position:relative; z-index:2;
+    display:flex;
+    align-items:flex-end;
+    gap:0;
+    margin-bottom:28px;
+    height:190px;
+  }
+  .pole{
+    width:6px;
+    height:190px;
+    background:linear-gradient(90deg,#8a6a2f,#d4af37,#8a6a2f);
+    border-radius:3px;
+    box-shadow:0 0 12px rgba(212,175,55,0.4);
+  }
+  .pole-ball{
+    position:absolute;
+    top:-10px; left:-4px;
+    width:14px; height:14px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #fff6d8, var(--gold));
+  }
+  .flag-svg{
+    filter:url(#wave);
+    margin-left:-2px;
+    transform-origin:left center;
+  }
+
+  h1.title{
+    position:relative; z-index:2;
+    font-size:clamp(2.6rem, 7vw, 5.2rem);
+    line-height:1.05;
+    background:linear-gradient(90deg, var(--saffron) 0%, var(--white) 45%, var(--green) 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    padding:0 10px;
+  }
+
+  .subtitle{
+    position:relative; z-index:2;
+    margin-top:16px;
+    font-size:clamp(1rem, 2vw, 1.25rem);
+    color:#d9d6c9;
+    font-weight:300;
+    max-width:600px;
+  }
+
+  .date-chip{
+    position:relative; z-index:2;
+    margin-top:34px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 26px;
+    border:1px solid rgba(212,175,55,0.4);
+    border-radius:999px;
+    background:rgba(255,255,255,0.03);
+    backdrop-filter:blur(6px);
+    font-size:0.85rem;
+    letter-spacing:0.08em;
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--saffron);animation:pulse 1.8s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.3;}}
+
+  .scroll-cue{
+    position:absolute;
+    bottom:28px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:0.7rem;
+    letter-spacing:0.25em;
+    text-transform:uppercase;
+    color:#8f8a78;
+    animation:bob 2s ease-in-out infinite;
+    z-index:2;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0);} 50%{transform:translate(-50%,8px);}}
+
+  /* ---------- SECTIONS SHARED ---------- */
+  section{
+    position:relative;
+    z-index:2;
+    max-width:var(--max-w);
+    margin:0 auto;
+    padding:110px 24px;
+  }
+
+  .section-head{
+    text-align:center;
+    margin-bottom:64px;
+  }
+  .section-head .eyebrow{color:var(--green);}
+  .section-head h2{
+    font-size:clamp(1.9rem, 4vw, 3rem);
+    background:linear-gradient(90deg, var(--white), var(--saffron-glow));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .section-head p{
+    margin-top:14px;
+    color:#a9a496;
+    font-weight:300;
+    max-width:480px;
+    margin-inline:auto;
+  }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline{
+    position:relative;
+    padding-left:40px;
+    border-left:2px solid rgba(212,175,55,0.25);
+  }
+  .tl-item{
+    position:relative;
+    padding-bottom:56px;
+    opacity:0;
+    transform:translateX(-24px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .tl-item.in-view{opacity:1; transform:translateX(0);}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:'';
+    position:absolute;
+    left:-46px;
+    top:4px;
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    background:var(--saffron);
+    box-shadow:0 0 0 4px rgba(255,153,51,0.15);
+  }
+  .tl-year{
+    font-family:'Yatra One',cursive;
+    font-size:1.6rem;
+    color:var(--saffron-glow);
+  }
+  .tl-title{
+    font-size:1.1rem;
+    font-weight:600;
+    margin:6px 0 8px;
+    color:var(--white);
+  }
+  .tl-desc{
+    color:#a9a496;
+    font-weight:300;
+    font-size:0.95rem;
+    max-width:560px;
+    line-height:1.6;
+  }
+
+  /* ---------- QUOTES ---------- */
+  .quote-wrap{
+    position:relative;
+    max-width:720px;
+    margin:0 auto;
+    text-align:center;
+    min-height:180px;
+  }
+  .quote{
+    position:absolute;
+    inset:0;
+    opacity:0;
+    transition:opacity 0.9s ease;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+  }
+  .quote.active{opacity:1; position:relative;}
+  .quote-mark{font-size:2.4rem;color:var(--gold);line-height:0.6;margin-bottom:10px;font-family:Georgia,serif;}
+  .quote-text{
+    font-size:clamp(1.1rem,2.4vw,1.5rem);
+    font-weight:300;
+    color:var(--white);
+    line-height:1.6;
+  }
+  .quote-author{
+    margin-top:18px;
+    font-size:0.85rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--saffron-glow);
+  }
+  .quote-dots{display:flex;gap:8px;justify-content:center;margin-top:36px;}
+  .qd{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.2);cursor:pointer;transition:background .3s;}
+  .qd.active{background:var(--saffron);}
+
+  /* ---------- TRICOLOR PLEDGE CARDS ---------- */
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  .card{
+    padding:32px 26px;
+    border-radius:18px;
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(6px);
+    transition:transform .35s ease, border-color .35s ease, background .35s ease;
+  }
+  .card:hover{
+    transform:translateY(-8px);
+    border-color:var(--saffron);
+    background:rgba(255,255,255,0.05);
+  }
+  .card .bar{width:38px;height:4px;border-radius:2px;margin-bottom:20px;}
+  .card:nth-child(1) .bar{background:var(--saffron);}
+  .card:nth-child(2) .bar{background:var(--white);}
+  .card:nth-child(3) .bar{background:var(--green);}
+  .card h3{font-size:1.25rem;color:var(--white);margin-bottom:12px;font-family:'Poppins';font-weight:600;}
+  .card p{color:#a9a496;font-weight:300;font-size:0.92rem;line-height:1.6;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    position:relative; z-index:2;
+    text-align:center;
+    padding:70px 24px 50px;
+    border-top:1px solid rgba(255,255,255,0.06);
+  }
+  footer .jaihind{
+    font-family:'Yatra One',cursive;
+    font-size:2rem;
+    background:linear-gradient(90deg, var(--saffron), var(--white), var(--green));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    margin-bottom:10px;
+  }
+  footer p{color:#7a7568;font-size:0.85rem;font-weight:300;}
+
+  @media(max-width:720px){
+    .cards{grid-template-columns:1fr;}
+    section{padding:80px 20px;}
+    .timeline{padding-left:30px;}
+    .tl-item::before{left:-36px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<!-- SVG filter used to make the flag wave, defined once, invisible -->
+<svg width="0" height="0" style="position:absolute">
+  <filter id="wave">
+    <feTurbulence type="turbulence" baseFrequency="0.01 0.04" numOctaves="2" seed="3" result="noise">
+      <animate attributeName="baseFrequency" dur="6s" values="0.01 0.03;0.015 0.05;0.01 0.03" repeatCount="indefinite"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<header class="hero">
+  <div class="stars"></div>
+
+  <div>
+    <h1>
+        MOHIT GANGWAR ki Independence Day ki Hardik Shubhkaamnayein.
+    </h1>
+
+    <p>
+        Aao jhuk kar salaam karein unko, jiske hisse mein ye mukaam aata hai. Khushnaseeb hota hai wo khoon, jo desh ke kaam aata hai.
+    </p>
+  </div>
+  <br>
+  <br>
+  <br>
+  <br>
+
+
+  <div class="eyebrow devanagari">भारत गणराज्य</div>
+
+  <div class="flag-rig">
+    <div style="position:relative"><div class="pole"></div><div class="pole-ball"></div></div>
+    <svg class="flag-svg" width="230" height="150" viewBox="0 0 230 150" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="230" height="50" fill="#FF9933"/>
+      <rect x="0" y="50" width="230" height="50" fill="#FFFFFF"/>
+      <rect x="0" y="100" width="230" height="50" fill="#138808"/>
+      <circle cx="115" cy="75" r="20" fill="none" stroke="#000080" stroke-width="2.2"/>
+      <g stroke="#000080" stroke-width="1">
+        <line x1="115" y1="55" x2="115" y2="95"/>
+        <line x1="95" y1="75" x2="135" y2="75"/>
+        <line x1="100.9" y1="60.9" x2="129.1" y2="89.1"/>
+        <line x1="100.9" y1="89.1" x2="129.1" y2="60.9"/>
+        <line x1="103.2" y1="57.8" x2="126.8" y2="92.2"/>
+        <line x1="126.8" y1="57.8" x2="103.2" y2="92.2"/>
+        <line x1="97.8" y1="65.8" x2="132.2" y2="84.2"/>
+        <line x1="97.8" y1="84.2" x2="132.2" y2="65.8"/>
+      </g>
+      <circle cx="115" cy="75" r="3" fill="#000080"/>
+    </svg>
+  </div>
+
+  <h1 class="title">80वां स्वतंत्रता दिवस<br>15 अगस्त 2026</h1>
+  <p class="subtitle">जब आज़ादी की सुबह हुई थी, उसी जज़्बे को याद करते हुए — हर घर तिरंगा, हर दिल हिंदुस्तानी।</p>
+
+  <div class="date-chip"><span class="dot"></span> 15 August · Independence Day · भारत</div>
+
+  <div class="scroll-cue">Scroll ↓</div>
+</header>
+
+<section id="timeline-section">
+  <div class="section-head">
+    <div class="eyebrow devanagari">आज़ादी का सफ़र</div>
+    <h2>संघर्ष से स्वतंत्रता तक</h2>
+    <p>पाँच पड़ाव जिन्होंने भारत की आज़ादी की कहानी को गढ़ा।</p>
+  </div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">1857</div>
+      <div class="tl-title">प्रथम स्वतंत्रता संग्राम</div>
+      <div class="tl-desc">मंगल पांडे और मेरठ की क्रांति से शुरू हुआ विद्रोह, जिसने अंग्रेज़ी हुकूमत की नींव हिला दी।</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1885</div>
+      <div class="tl-title">भारतीय राष्ट्रीय कांग्रेस की स्थापना</div>
+      <div class="tl-desc">संगठित राजनीतिक आंदोलन की शुरुआत, जो आगे चलकर आज़ादी की मुख्य धारा बना।</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1930</div>
+      <div class="tl-title">दांडी मार्च</div>
+      <div class="tl-desc">महात्मा गांधी ने नमक कानून तोड़कर सविनय अवज्ञा आंदोलन को नई दिशा दी।</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1942</div>
+      <div class="tl-title">भारत छोड़ो आंदोलन</div>
+      <div class="tl-desc">"करो या मरो" के नारे के साथ पूरे देश ने अंग्रेज़ों से सीधी आज़ादी की मांग की।</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">1947</div>
+      <div class="tl-title">स्वतंत्रता की सुबह</div>
+      <div class="tl-desc">15 अगस्त की आधी रात, पंडित नेहरू के "ट्रिस्ट विद डेस्टिनी" भाषण के साथ भारत आज़ाद हुआ।</div>
+    </div>
+  </div>
+</section>
+
+<section id="quotes-section">
+  <div class="section-head">
+    <div class="eyebrow devanagari">अमर वाणी</div>
+    <h2>स्वतंत्रता सेनानियों के शब्द</h2>
+  </div>
+  <div class="quote-wrap" id="quoteWrap">
+    <div class="quote active">
+      <div class="quote-mark">"</div>
+      <div class="quote-text">आज़ादी किसी की दी हुई भीख नहीं, यह हमारा जन्मसिद्ध अधिकार है।</div>
+      <div class="quote-author">— बाल गंगाधर तिलक</div>
+    </div>
+    <div class="quote">
+      <div class="quote-mark">"</div>
+      <div class="quote-text">तुम मुझे खून दो, मैं तुम्हें आज़ादी दूँगा।</div>
+      <div class="quote-author">— नेताजी सुभाष चंद्र बोस</div>
+    </div>
+    <div class="quote">
+      <div class="quote-mark">"</div>
+      <div class="quote-text">सर कटा सकते हैं हम मगर सर झुका नहीं सकते।</div>
+      <div class="quote-author">— चंद्रशेखर आज़ाद</div>
+    </div>
+    <div class="quote">
+      <div class="quote-mark">"</div>
+      <div class="quote-text">कमज़ोरी कभी भी हमला करने का बहाना नहीं होनी चाहिए।</div>
+      <div class="quote-author">— महात्मा गांधी</div>
+    </div>
+  </div>
+  <div class="quote-dots" id="quoteDots"></div>
+</section>
+
+<section id="pledge-section">
+  <div class="section-head">
+    <div class="eyebrow devanagari">तिरंगा प्रतिज्ञा</div>
+    <h2>तीन रंग, एक भावना</h2>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="bar"></div>
+      <h3>Saffron — त्याग</h3>
+      <p>साहस, बलिदान और निःस्वार्थ सेवा का प्रतीक — हर स्वतंत्रता सेनानी की भावना।</p>
+    </div>
+    <div class="card">
+      <div class="bar"></div>
+      <h3>White — शांति</h3>
+      <p>सत्य और शांति का रंग, जो अशोक चक्र के 24 सिद्धांतों के साथ आगे बढ़ने का रास्ता दिखाता है।</p>
+    </div>
+    <div class="card">
+      <div class="bar"></div>
+      <h3>Green — समृद्धि</h3>
+      <p>भूमि की उर्वरता, विकास और आने वाली पीढ़ियों के उज्जवल भविष्य का प्रतीक।</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="jaihind">जय हिंद 🇮🇳</div>
+  <p>Made with pride for 15 August · Independence Day of India</p>
+</footer>
+
+<script>
+/* ---------- Timeline reveal on scroll ---------- */
+const tlItems = document.querySelectorAll('.tl-item');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('in-view');
+  });
+},{threshold:0.3});
+tlItems.forEach(item=>io.observe(item));
+
+/* ---------- Quotes carousel ---------- */
+const quotes = document.querySelectorAll('.quote');
+const dotsWrap = document.getElementById('quoteDots');
+let qIndex = 0;
+quotes.forEach((_,i)=>{
+  const d = document.createElement('div');
+  d.className = 'qd' + (i===0 ? ' active' : '');
+  d.addEventListener('click', ()=> showQuote(i));
+  dotsWrap.appendChild(d);
+});
+function showQuote(i){
+  quotes.forEach(q=>q.classList.remove('active'));
+  document.querySelectorAll('.qd').forEach(d=>d.classList.remove('active'));
+  quotes[i].classList.add('active');
+  document.querySelectorAll('.qd')[i].classList.add('active');
+  qIndex = i;
+}
+setInterval(()=>{
+  showQuote((qIndex+1) % quotes.length);
+}, 4500);
+
+/* ---------- Fireworks canvas ---------- */
+const canvas = document.getElementById('fireworks');
+const ctx = canvas.getContext('2d');
+let W, H;
+function resize(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+
+const colors = ['#FF9933','#FFFFFF','#138808','#d4af37'];
+let particles = [];
+
+function launchFirework(x, y){
+  const count = 55;
+  for(let i=0;i<count;i++){
+    const angle = (Math.PI*2/count) * i;
+    const speed = 2 + Math.random()*3.2;
+    particles.push({
+      x, y,
+      vx: Math.cos(angle)*speed,
+      vy: Math.sin(angle)*speed,
+      alpha: 1,
+      color: colors[Math.floor(Math.random()*colors.length)],
+      size: 1.5 + Math.random()*1.5
+    });
+  }
+}
+
+function animate(){
+  ctx.clearRect(0,0,W,H);
+  particles.forEach(p=>{
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.035; // gravity
+    p.alpha -= 0.012;
+    if(p.alpha > 0){
+      ctx.globalAlpha = p.alpha;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI*2);
+      ctx.fill();
+    }
+  });
+  ctx.globalAlpha = 1;
+  particles = particles.filter(p=>p.alpha > 0);
+  requestAnimationFrame(animate);
+}
+animate();
+
+/* auto bursts */
+function autoBurst(){
+  const x = W*0.15 + Math.random()*W*0.7;
+  const y = H*0.1 + Math.random()*H*0.35;
+  launchFirework(x,y);
+}
+setInterval(autoBurst, 1800);
+autoBurst();
+
+/* click anywhere in hero to launch a burst */
+document.querySelector('.hero').addEventListener('click', (e)=>{
+  launchFirework(e.clientX, e.clientY);
+});
+</script>
+
+</body>
+</html>
